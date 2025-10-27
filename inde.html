@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil do Usuário</title>
+    <style>
+      /* ======== ESTILOS GERAIS ======== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        transition: all 0.3s ease;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: #f2f2f2;
+        color: #333;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        text-align: center;
+        width: 300px;
+      }
+
+      .profile-pic {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+      }
+
+      .name {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .profession {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 25px;
+      }
+
+      .btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .btn:hover {
+        background-color: #0056b3;
+      }
+
+      /* ======== MODO ESCURO ======== */
+      body.dark {
+        background-color: #121212;
+        color: white;
+      }
+
+      body.dark .card {
+        background-color: #1e1e1e;
+        color: white;
+      }
+
+      body.dark .btn {
+        background-color: #444;
+      }
+
+      body.dark .btn:hover {
+        background-color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img
+        src="https://i.pravatar.cc/200"
+        alt="Foto de perfil"
+        class="profile-pic"
+      />
+      <h2 class="name">Guilherme Dutra</h2>
+      <p class="profession">Desenvolvedor Front-End</p>
+      <button class="btn" id="themeBtn">🌙 Mudar Tema</button>
+    </div>
+
+    <script>
+      const button = document.getElementById("themeBtn");
+      const body = document.body;
+
+      button.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        button.textContent = body.classList.contains("dark")
+          ? "🌞 Modo Claro"
+          : "🌙 Modo Escuro";
+      });
+    </script>
+  </body>
+</html>
+
